@@ -30,12 +30,20 @@ Freezer 是一个面向实验室的样本冻存管理应用：用冻存架、冻
 │   ├── relay-server/      # 可选的 frp 服务器中转
 │   └── tools/             # 资源同步与维护脚本
 ├── android-app/           # Android 原生客户端（Kotlin + Compose）
+├── skills/
+│   └── template-import/   # 「样本登记模板导入」技能：规程、校验规则与 xlsx 辅助脚本
 ├── tests/                 # 服务端、前端与浏览器回归测试
 ├── docs/                  # 设计与实现说明文档
 ├── AGENTS.md              # 项目开发约定
 ├── LICENSE                # PolyForm Noncommercial 1.0.0
 └── THIRD_PARTY_NOTICES.md # 第三方组件许可说明
 ```
+
+## 技能（Skills）
+
+`skills/template-import/` 是配合「样本登记模板」使用的可选技能包，面向把纸质盘点或散装清单批量录入 Freezer 的场景：覆盖细胞、病毒、引物、质粒、细菌、抗体六类专用表与 `Samples` 混合表，包含字段名映射、位置格式校验、示例行清理、去内毒素标记以及「底稿 + 订正件」两版同步流程。技能由 `SKILL.md`、`references/` 规则文档和只依赖 Python 标准库的 `scripts/` 辅助脚本组成，不随服务器运行，也不包含任何真实样本或个人信息。
+
+辅助脚本的默认列位对应 Freezer 下载的登记模板；若模板字段调整，请先按字段名核对再使用。
 
 ## 快速开始（Docker）
 
