@@ -1,0 +1,21 @@
+services:
+  freezer:
+    image: ghcr.io/your-username/freezer-server:latest
+    container_name: freezer
+    # PID 1 reaps exited browser helpers; without it a crashed Chromium
+    # child stays as a zombie under the Python process.
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8362:8362"
+    volumes:
+      - freezer-data:/app/data
+    environment:
+      - LOG_LEVEL=INFO
+      - FREEZER_USERNAME=admin
+      - FREEZER_PASSWORD_PLAIN=${FREEZER_PASSWORD_PLAIN:?set a strong password in .env}
+      # Optional: set FREEZER_BACKUP_ROOTS=/backup when a backup bind mount is added.
+      - FREEZER_BACKUP_ROOTS=${FREEZER_BACKUP_ROOTS:-}
+
+volumes:
+  freezer-data:

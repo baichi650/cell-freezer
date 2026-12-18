@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Adaptive-icon background for the desktop artwork (a pale card on white). Sampled from
+      the illustration's own card edge (#F5F7FB) so the icon reads as one object rather than a
+      card pasted onto a plate.
+
+      It is also the SPLASH backdrop now: the launch window draws the same foreground mark, and
+      a navy splash behind a white card icon looked like a different app for a few hundred ms.
+    -->
+    <color name="ic_launcher_background">#F5F7FB</color>
+</resources>

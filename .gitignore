@@ -1,0 +1,46 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+users.json
+server_config.json
+*.local.*
+
+# Signing material
+keystore.properties
+*.jks
+*.keystore
+
+# Runtime data and downloaded releases
+deploy-package/data/
+deploy-package/docker/data/
+deploy-package/docker/downloads/*
+!deploy-package/docker/downloads/.gitkeep
+deploy-package/endpoint-run/
+deploy-package/regression-run/
+freezer-data/
+
+# Caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.tmp/
+.tmp-*/
+
+# Build output
+.gradle/
+build/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+.toolchain/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

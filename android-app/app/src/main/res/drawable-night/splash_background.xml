@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Night launch window.
+
+  Keeps the dark canvas (the light card-white splash would flash the whole screen white in a
+  dark room, which is painful for someone checking a freezer at night), but draws the SAME
+  desktop artwork so the mark does not change between day and night. The illustration is a
+  pale card, so it stays legible on dark; the older white line mark had to be navy-only.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/freezer_canvas_dark" />
+        </shape>
+    </item>
+    <item
+        android:width="144dp"
+        android:height="144dp"
+        android:gravity="center"
+        android:drawable="@mipmap/ic_launcher_card" />
+</layer-list>

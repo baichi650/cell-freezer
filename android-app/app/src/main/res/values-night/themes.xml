@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Freezer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Dark launch window; `drawable-night/splash_background.xml` supplies the
+             dark canvas behind the same vial mark. -->
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+</resources>

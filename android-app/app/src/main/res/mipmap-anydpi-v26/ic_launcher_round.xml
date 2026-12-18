@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round-masked variant: same layers as `ic_launcher.xml`. The foreground is already sized
+     for a circular mask (the card fits inside the 72dp safe circle), so no separate asset is
+     needed - only the mask differs, and the launcher applies that. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_card" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

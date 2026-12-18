@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Monochrome (themed) layer for the adaptive icon.
+
+  The launcher tints this layer to ONE colour and throws the source palette away, so the
+  full-colour desktop illustration cannot be used here - it would collapse into a dark blob.
+  What is left is the artwork's own SILHOUETTE: the outer rounded card (from Freezer-icon-
+  source.png, measured at 0.70 of the canvas - the same geometry
+  `make_launcher_icon.py` uses, so the themed icon lines up with the colour one).
+
+  Deliberately just the card outline, no interior detail: at 24dp on a themed launcher home
+  screen any vial/snowflake detail inside this shape is sub-pixel noise.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108"
+    android:tint="#FFFFFFFF">
+
+    <!-- Outer card. Inset so the 0.70-wide shape sits centred in the 108dp canvas. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="5"
+        android:pathData="M31,20 h42 a7,7 0 0 1 7,7 v47 a7,7 0 0 1 -7,7 h-42 a7,7 0 0 1 -7,-7 v-47 a7,7 0 0 1 7,-7 z" />
+
+    <!-- The door split and the shelf line: enough structure to read as THIS icon. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.5"
+        android:pathData="M44,20 v61" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.5"
+        android:pathData="M44,44 h36" />
+</vector>

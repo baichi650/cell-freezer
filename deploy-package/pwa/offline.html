@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2340" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>离线 · Freezer</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #0B2340;
+      --navy-soft: #122e52;
+      --ink: #e6f0fa;
+      --muted: #9ac0e2;
+      --line: rgba(154, 192, 226, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--navy);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top)) 20px
+               calc(24px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .mark {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      display: block;
+      border-radius: 22px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    p.strong {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .facts {
+      margin: 24px 0;
+      padding: 16px 18px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--navy-soft);
+    }
+
+    .facts h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .facts ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .facts li { margin: 6px 0; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button, a.button {
+      min-height: 48px;
+      min-width: 132px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    button:hover, a.button:hover { border-color: var(--muted); }
+    button.primary:hover { background: #ffffff; border-color: #ffffff; }
+
+    button:focus-visible, a.button:focus-visible {
+      outline: 2px solid var(--muted);
+      outline-offset: 3px;
+    }
+
+    .status {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .note {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mark" src="./icons/icon-192.png" alt="" width="96" height="96" />
+    <h1>当前处于离线状态</h1>
+    <p class="strong">这个页面被打开时，设备无法连接服务器，本机也没有可用的离线副本。</p>
+
+    <div class="facts">
+      <h2>发生了什么</h2>
+      <ul>
+        <li>可能已断网、切换到飞行模式，或服务器暂时不可达。</li>
+        <li>此页面只是一个说明页，<strong>不会显示任何样本或容器数据</strong>。</li>
+        <li>为避免误导，这里不展示上次看到的数量、孔位或账号信息。</li>
+      </ul>
+    </div>
+
+    <p>重新联网后，回到应用并正常登录即可继续工作。若之前已在该设备打开过并成功同步，应用会显示本账号的离线只读副本。</p>
+
+    <div class="actions">
+      <button type="button" class="primary" id="retry-btn">重新加载</button>
+      <a class="button" id="app-link" href="../freezer-mobile.html">返回应用</a>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <p class="note">
+      离线时不能保存修改。仍未提交的编辑只保留在本机草稿中，联网后需要你确认才会提交；
+      本页不会自动重放任何写操作。
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var statusEl = document.getElementById('status');
+      var retryBtn = document.getElementById('retry-btn');
+
+      function setStatus(text) {
+        if (statusEl) statusEl.textContent = text || '';
+      }
+
+      retryBtn.addEventListener('click', function () {
+        setStatus('正在重新加载…');
+        try {
+          window.location.reload();
+        } catch (error) {
+          setStatus('重新加载失败，请手动刷新页面。');
+        }
+      });
+
+      window.addEventListener('online', function () {
+        setStatus('网络已恢复，正在尝试重新加载…');
+        window.setTimeout(function () {
+          try { window.location.reload(); } catch (error) { /* ignore */ }
+        }, 600);
+      });
+
+      window.addEventListener('offline', function () {
+        setStatus('仍然离线。');
+      });
+
+      if (navigator.onLine === false) {
+        setStatus('检测到设备当前离线。');
+      }
+    }());
+  </script>
+</body>
+</html>

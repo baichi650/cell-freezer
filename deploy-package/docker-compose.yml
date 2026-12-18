@@ -1,0 +1,38 @@
+name: deploy-package
+
+services:
+  freezer:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: freezer
+    # PID 1 reaps exited browser helpers; without it a crashed Chromium
+    # child stays as a zombie under the Python process.
+    init: true
+    restart: unless-stopped
+    # Chromium's own sandbox needs the namespace syscalls that Docker's builtin
+    # profile blocks. This profile is the official default plus those calls only
+    # (defaultAction stays ERRNO) - see docker/seccomp-chromium.json.
+    security_opt:
+      - seccomp=./docker/seccomp-chromium.json
+    ports:
+      - "8362:8362"
+    volumes:
+      - freezer-data:/app/data
+    environment:
+      - LOG_LEVEL=INFO
+      - FREEZER_USERNAME=${FREEZER_USERNAME:-admin}
+      - FREEZER_PASSWORD_PLAIN=${FREEZER_PASSWORD_PLAIN:?copy .env.example to .env and set FREEZER_PASSWORD_PLAIN}
+      # Optional: comma/colon-separated mounted roots, e.g. /backup
+      - FREEZER_BACKUP_ROOTS=${FREEZER_BACKUP_ROOTS:-}
+      # Or use pre-hashed JSON:
+      # - FREEZER_MINI_USERS_JSON={"users":[{"username":"admin","passwordSha256":"<sha256-hex>","displayName":"Freezer Admin"}]}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8362/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  freezer-data:

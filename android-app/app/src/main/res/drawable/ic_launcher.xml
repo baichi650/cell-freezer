@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Legacy launcher icon (API < 26, and the fallback the system uses when it cannot apply an
+  adaptive mask). Same desktop artwork, already pre-masked to a rounded square by the
+  generator, on the card-white backdrop.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ic_launcher_background" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item android:drawable="@mipmap/ic_launcher_card" />
+</layer-list>

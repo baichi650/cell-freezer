@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Legacy names kept because drawable/splash_background.xml references them.
+      Values are now the iOS palette the app actually uses, so the launch window
+      matches the first Compose frame instead of the old Notion beige.
+
+      The splash draws the launcher foreground (a white line mark), so the canvas
+      must be the BRAND navy - on the previous beige canvas the mark was
+      effectively invisible (1.08:1).
+    -->
+    <color name="freezer_canvas">#0B2340</color>
+    <color name="freezer_canvas_dark">#0B2340</color>
+    <color name="freezer_ink">#000000</color>
+    <color name="freezer_accent">#007AFF</color>
+</resources>

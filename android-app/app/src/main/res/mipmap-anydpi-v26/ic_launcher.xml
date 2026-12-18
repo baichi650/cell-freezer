@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive launcher icon: the DESKTOP icon (deploy-package/windows/vendor/Freezer-icon-source.png),
+  which is the single source of truth for the brand mark on every platform from now on.
+
+  background = the artwork's own card white (#F5F7FB). The illustration is a pale card on
+  white, so any darker backdrop would make it look like a sticker with a border.
+
+  foreground = `mipmap/ic_launcher_card.png`, generated per density by
+  `.dsh-scratch/tasks/android-scroll-release/make_launcher_icon.py`, scaled so the card sits
+  inside the 72dp guaranteed-visible zone and FULL-BLEED so the background layer never shows
+  through around it.
+
+  monochrome = `ic_launcher_monochrome`: the artwork's silhouette. The old white line glyph is
+  gone - it was the last piece of the previous brand still shipping in the APK.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_card" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

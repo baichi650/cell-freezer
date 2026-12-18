@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2340" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Freezer 实验室样本管理移动端" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <title>Freezer</title>
+</head>
+<body>
+  <div id="boot" class="boot" aria-live="polite">
+    <img class="boot-mark" src="./icons/icon-192.png" alt="" width="56" height="56" />
+    <div class="boot-name">Freezer</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+
+  <section id="login-screen" class="login-screen hidden" aria-hidden="true">
+    <div class="login-visual" aria-hidden="true">
+      <div class="login-visual-scrim"></div>
+      <div class="login-brand">
+        <img class="brand-mark" src="./icons/icon-192.png" alt="" width="38" height="38" />
+        <span class="brand-word">Freezer</span>
+      </div>
+      <div class="login-visual-copy">
+        <h1 data-ui-text="实验室样本管理">实验室样本管理</h1>
+        <p data-ui-text="冻存位置、样本库存与操作记录，一个入口。">冻存位置、样本库存与操作记录，一个入口。</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-card-head">
+          <div>
+            <h2 data-ui-text="连接样本库">连接样本库</h2>
+            <p class="muted" data-ui-text="输入服务器地址和账号，开始读取库存。">输入服务器地址和账号，开始读取库存。</p>
+          </div>
+          <button id="login-lang" class="lang-pill" type="button" aria-label="切换语言：中文 / English">
+            <span class="lang-pill-zh is-active">中文</span>
+            <span class="lang-pill-sep">/</span>
+            <span class="lang-pill-en">EN</span>
+          </button>
+        </div>
+
+        <form id="login-form" autocomplete="on" novalidate>
+          <label class="field-label" for="login-host" data-ui-text="服务器地址">服务器地址</label>
+          <div class="server-address">
+            <select id="login-scheme" aria-label="协议" data-ui-label="协议">
+              <option value="http">http</option>
+              <option value="https">https</option>
+            </select>
+            <input id="login-host" name="host" type="text" inputmode="url" autocapitalize="off"
+                   spellcheck="false" placeholder="192.168.1.50:8362" />
+          </div>
+          <p id="login-http-warning" class="field-note warn-note" data-ui-text="http 明文连接，仅建议在实验室内网使用">http 明文连接，仅建议在实验室内网使用</p>
+
+          <div class="login-test-row">
+            <button id="btn-test" class="btn btn-quiet" type="button" data-ui-text="测试连接">测试连接</button>
+            <span id="login-test-result" class="test-result" role="status"></span>
+          </div>
+
+          <label class="field-label" for="login-username" data-ui-text="用户名">用户名</label>
+          <input id="login-username" name="username" class="input" type="text"
+                 autocomplete="username" autocapitalize="off" spellcheck="false" />
+
+          <label class="field-label" for="login-password" data-ui-text="密码">密码</label>
+          <input id="login-password" name="password" class="input" type="password"
+                 autocomplete="current-password" />
+
+          <label class="check-row">
+            <input id="login-remember" type="checkbox" />
+            <span data-ui-text="保持登录（本机保存会话）">保持登录（本机保存会话）</span>
+          </label>
+
+          <p id="login-error" class="form-error" role="alert"></p>
+
+          <button id="btn-login" class="btn btn-primary btn-block" type="submit" data-ui-text="登录">登录</button>
+        </form>
+
+        <p id="login-version" class="login-version">版本 1.4.2 · 服务端 deploy-package</p>
+        <button id="login-mcp" class="login-mcp" type="button" data-ui-text="MCP 配置">MCP 配置</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <div id="scrim" class="scrim" hidden></div>
+    <aside id="sidebar" class="sidebar" aria-label="文件夹树" data-ui-label="文件夹树"></aside>
+    <div class="app-main">
+      <header id="appbar" class="appbar"></header>
+      <div id="connection-status" class="connection-status" hidden>
+        <span id="connection-message" role="status"></span>
+        <button id="connection-retry" class="btn btn-sm btn-quiet" type="button"></button>
+      </div>
+      <div id="translation-status" class="translation-status" role="status" aria-live="polite" hidden></div>
+      <main id="view" class="view" tabindex="-1"></main>
+      <nav id="tabbar" class="tabbar" aria-label="主导航" data-ui-label="主导航"></nav>
+    </div>
+  </div>
+
+  <div id="update-root"></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <script>
+    // The APK ships its own assets; a service worker from a previous APK can
+    // otherwise keep serving old JS after an update. Reset it once per shell
+    // version in the native shell, then reload without a controller.
+    (() => {
+      try {
+        const cap = window.Capacitor;
+        const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+        if (!native || !('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+        const key = 'freezer.native.swReset.1.4.17';
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+        Promise.all([
+          navigator.serviceWorker.getRegistrations().then((regs) => Promise.all(regs.map((reg) => reg.unregister()))),
+          caches.keys().then((names) => Promise.all(
+            names.filter((name) => name.startsWith('freezer-mobile-shell-')).map((name) => caches.delete(name)),
+          )),
+        ]).finally(() => location.reload());
+      } catch { /* native shell can still run without a service worker */ }
+    })();
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

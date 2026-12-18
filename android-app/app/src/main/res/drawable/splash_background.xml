@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launch window: the DESKTOP icon on the same card-white backdrop the launcher icon uses.
+
+  The launch window used to draw the old white line mark on brand navy, because that
+  mark is invisible on a light canvas. With the desktop artwork as the icon, showing a navy
+  splash and then a white card icon was two different brands for the first few hundred ms -
+  the exact moment a slow launch is most visible. The illustration carries its own contrast,
+  so the canvas can match the icon.
+
+  Static and centred, no animation: a splash that animates competes with the Compose first
+  frame and lengthens the perceived launch.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ic_launcher_background" />
+        </shape>
+    </item>
+    <item
+        android:width="144dp"
+        android:height="144dp"
+        android:gravity="center"
+        android:drawable="@mipmap/ic_launcher_card" />
+</layer-list>
